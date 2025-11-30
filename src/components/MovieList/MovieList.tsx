@@ -23,7 +23,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
   const [activeFilters, setActiveFilters] = useState<FilterOptions | null>(null);
   const itemsPerPage = 10;
 
-  // Buscar filmes da API
   const fetchMovies = async () => {
     try {
       setLoading(true);
@@ -47,7 +46,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
     }
   };
 
-  // Carregar filmes customizados do localStorage
   useEffect(() => {
     const saved = localStorage.getItem("customMovies");
     if (saved) {
@@ -59,20 +57,16 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
     fetchMovies();
   }, []);
 
-  // Aplicar busca e filtros
   useEffect(() => {
     let result = [...allMovies, ...customMovies];
 
-    // Aplicar busca
     if (searchQuery.trim() !== "") {
       result = result.filter((movie) =>
         movie.title.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
 
-    // Aplicar filtros
     if (activeFilters) {
-      // Filtro de duração
       if (activeFilters.minDuration) {
         const minDur = typeof activeFilters.minDuration === 'string' 
           ? parseInt(activeFilters.minDuration) 
@@ -90,7 +84,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
         );
       }
 
-      // Filtro de data
       if (activeFilters.startDate) {
         result = result.filter(
           (movie) => (movie.release_date || '') >= activeFilters.startDate!
@@ -102,7 +95,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
         );
       }
 
-      // Filtro de avaliação
       if (activeFilters.minRating) {
         const minRat = typeof activeFilters.minRating === 'string' 
           ? parseFloat(activeFilters.minRating) 
@@ -112,7 +104,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
         );
       }
 
-      // Filtro de gênero
       if (activeFilters.genre) {
         result = result.filter((movie) =>
           movie.genres?.some((g) => g.id.toString() === activeFilters.genre) ||
@@ -138,7 +129,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
     localStorage.setItem("customMovies", JSON.stringify(updated));
   };
 
-  // Calcular filmes da página atual
   const indexOfLastMovie = currentPage * itemsPerPage;
   const indexOfFirstMovie = indexOfLastMovie - itemsPerPage;
   const currentMovies = filteredMovies.slice(indexOfFirstMovie, indexOfLastMovie);
@@ -168,10 +158,8 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
   return (
     <main className={`px-4 sm:px-8 py-10 min-h-screen ${isDarkMode ? "bg-black" : "bg-white"}`}>
       <div className="max-w-7xl mx-auto">
-        {/* Barra de Pesquisa e Ações */}
         <div className="mb-8">
           <div className="flex flex-col md:flex-row gap-4 items-center">
-            {/* Campo de busca */}
             <div className="relative flex-1 w-full">
               <FaSearch className={`absolute left-4 top-1/2 transform -translate-y-1/2 ${
                 isDarkMode ? "text-gray-400" : "text-gray-500"
@@ -189,7 +177,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
               />
             </div>
 
-            {/* Botões de ação */}
             <div className="flex gap-3 w-full md:w-auto">
               <button
                 onClick={() => setIsFilterModalOpen(true)}
@@ -213,7 +200,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
             </div>
           </div>
 
-          {/* Contador de resultados */}
           <p className={`mt-4 text-sm ${isDarkMode ? "text-gray-400" : "text-gray-600"}`}>
             {filteredMovies.length} {filteredMovies.length === 1 ? "filme encontrado" : "filmes encontrados"}
             {activeFilters && Object.values(activeFilters).some(v => v !== "") && (
@@ -224,7 +210,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
           </p>
         </div>
 
-        {/* Loading skeleton */}
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
             {[...Array(10)].map((_, index) => (
@@ -245,7 +230,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
           </div>
         ) : (
           <>
-            {/* Grid de filmes */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mb-8">
               {currentMovies.map((movie) => (
                 <MovieCard
@@ -256,7 +240,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
               ))}
             </div>
 
-            {/* Paginação */}
             {totalPages > 1 && (
               <div className="flex justify-center items-center gap-2 flex-wrap">
                 <button
@@ -323,7 +306,6 @@ export default function MovieList({ isDarkMode = false }: MovieListProps) {
         )}
       </div>
 
-      {/* Modals */}
       <FilterModal
         isOpen={isFilterModalOpen}
         onClose={() => setIsFilterModalOpen(false)}

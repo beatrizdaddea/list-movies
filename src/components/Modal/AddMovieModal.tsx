@@ -80,7 +80,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
       ...prev,
       [name]: value,
     }));
-    // Limpar erro do campo
     if (errors[name]) {
       setErrors((prev) => ({
         ...prev,
@@ -147,13 +146,11 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
 
     onSave(movie);
 
-    // Verificar se é filme futuro para agendar lembrete
     const releaseDate = new Date(formData.releaseDate);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     if (releaseDate > today) {
-      // Salvar lembrete
       const reminders = JSON.parse(localStorage.getItem("movieReminders") || "[]");
       reminders.push({
         movieId: movie.id,
@@ -183,7 +180,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
           isDarkMode ? "bg-gray-800" : "bg-white"
         }`}
       >
-        {/* Header */}
         <div
           className={`flex items-center justify-between p-6 border-b ${
             isDarkMode ? "border-gray-700" : "border-gray-200"
@@ -202,10 +198,8 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
           </button>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-6">
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Título */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -229,7 +223,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
               {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
             </div>
 
-            {/* Data de Lançamento */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -252,7 +245,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
               {errors.releaseDate && <p className="text-red-500 text-xs mt-1">{errors.releaseDate}</p>}
             </div>
 
-            {/* Duração */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -277,7 +269,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
               {errors.runtime && <p className="text-red-500 text-xs mt-1">{errors.runtime}</p>}
             </div>
 
-            {/* Avaliação */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -304,7 +295,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
               {errors.voteAverage && <p className="text-red-500 text-xs mt-1">{errors.voteAverage}</p>}
             </div>
 
-            {/* Sinopse */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -325,7 +315,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
               />
             </div>
 
-            {/* Gêneros */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -352,7 +341,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
               </div>
             </div>
 
-            {/* URL do Poster */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -374,7 +362,6 @@ export default function AddMovieModal({ isOpen, onClose, onSave, movieToEdit, is
             </div>
           </div>
 
-          {/* Buttons */}
           <div className={`flex items-center justify-end gap-3 mt-6 pt-6 border-t ${
             isDarkMode ? 'border-gray-700' : 'border-gray-200'
           }`}>

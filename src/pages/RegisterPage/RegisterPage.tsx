@@ -13,7 +13,6 @@ export default function RegisterPage() {
   });
   const navigate = useNavigate();
 
-  // Redirecionar se já estiver autenticado
   useEffect(() => {
     const isAuthenticated = localStorage.getItem("isAuthenticated") === "true";
     if (isAuthenticated) {
@@ -32,59 +31,49 @@ export default function RegisterPage() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Validações
     if (!formData.name || !formData.email || !formData.password || !formData.confirmPassword) {
       toast.error("Por favor, preencha todos os campos");
       return;
     }
 
-    // Validação de nome completo
     if (formData.name.trim().split(" ").length < 2) {
       toast.error("Por favor, digite seu nome completo");
       return;
     }
 
-    // Validação de email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       toast.error("Por favor, digite um e-mail válido");
       return;
     }
 
-    // Validação de senha
     if (formData.password.length < 6) {
       toast.error("A senha deve ter no mínimo 6 caracteres");
       return;
     }
 
-    // Validação de confirmação de senha
     if (formData.password !== formData.confirmPassword) {
       toast.error("As senhas não coincidem");
       return;
     }
 
-    // Simular cadastro (sem backend)
-    // Salvar dados do usuário
     const users = JSON.parse(localStorage.getItem("users") || "[]");
     
-    // Verificar se o email já está cadastrado
     const userExists = users.find(user => user.email === formData.email);
     if (userExists) {
       toast.error("Este e-mail já está cadastrado");
       return;
     }
 
-    // Adicionar novo usuário
     users.push({
       name: formData.name,
       email: formData.email,
-      password: formData.password, // Em produção, NUNCA salve senhas em texto puro!
+      password: formData.password,
     });
     localStorage.setItem("users", JSON.stringify(users));
 
     toast.success("Cadastro realizado com sucesso!");
 
-    // Redirecionar para login
     setTimeout(() => {
       navigate("/");
     }, 1000);
@@ -92,29 +81,24 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen w-full flex flex-col">
-      {/* Header */}
       <div className="relative z-20">
         <Header />
       </div>
       
-      {/* Background SVG com gradiente preto */}
       <div className="absolute inset-0 z-0">
         <img
           src="/assets/background.svg"
           alt="Cinema Background"
           className="w-full h-full object-cover"
         />
-        {/* Gradiente preto sobre a imagem - da transparência ao preto sólido */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black"></div>
       </div>
 
-      {/* Formulário de Cadastro */}
       <div className="relative z-10 flex-1 flex items-center justify-center px-6">
         <form
           onSubmit={handleSubmit}
           className="bg-black/40 backdrop-blur-sm border border-gray-700/50 rounded-lg p-8 shadow-2xl"
         >
-          {/* Nome */}
           <div className="mb-6">
             <label
               htmlFor="name"
@@ -133,7 +117,6 @@ export default function RegisterPage() {
             />
           </div>
 
-          {/* E-mail */}
           <div className="mb-6">
             <label
               htmlFor="email"
@@ -152,7 +135,6 @@ export default function RegisterPage() {
             />
           </div>
 
-          {/* Senha */}
           <div className="mb-6">
             <label
               htmlFor="password"
@@ -171,7 +153,6 @@ export default function RegisterPage() {
             />
           </div>
 
-          {/* Confirmação de senha */}
           <div className="mb-6">
             <label
               htmlFor="confirmPassword"
@@ -190,7 +171,6 @@ export default function RegisterPage() {
             />
           </div>
 
-          {/* Botão Cadastrar */}
           <button
             type="submit"
             className="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-md transition-colors shadow-lg hover:shadow-purple-500/50 mb-4"
@@ -198,7 +178,6 @@ export default function RegisterPage() {
             Cadastrar
           </button>
 
-          {/* Link para Login */}
           <div className="text-center">
             <p className="text-gray-400 text-sm">
               Já tem uma conta?{" "}

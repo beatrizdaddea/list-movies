@@ -18,7 +18,6 @@ export default function DeleteConfirmationModal({ isOpen, onClose, onConfirm, mo
           isDarkMode ? "bg-gray-800" : "bg-white"
         }`}
       >
-        {/* Header */}
         <div
           className={`flex items-center justify-between p-6 border-b ${
             isDarkMode ? "border-gray-700" : "border-gray-200"
@@ -42,7 +41,6 @@ export default function DeleteConfirmationModal({ isOpen, onClose, onConfirm, mo
           </button>
         </div>
 
-        {/* Content */}
         <div className="p-6">
           <p className={`text-lg mb-2 ${isDarkMode ? "text-white" : "text-gray-800"}`}>
             Tem certeza que deseja deletar este filme?
@@ -55,7 +53,6 @@ export default function DeleteConfirmationModal({ isOpen, onClose, onConfirm, mo
           </p>
         </div>
 
-        {/* Buttons */}
         <div
           className={`flex items-center justify-end gap-3 p-6 border-t ${
             isDarkMode ? "border-gray-700" : "border-gray-200"

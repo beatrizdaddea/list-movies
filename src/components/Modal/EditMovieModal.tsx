@@ -180,7 +180,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
           isDarkMode ? "bg-gray-800" : "bg-white"
         }`}
       >
-        {/* Header */}
         <div
           className={`flex items-center justify-between p-6 border-b ${
             isDarkMode ? "border-gray-700" : "border-gray-200"
@@ -199,10 +198,8 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
           </button>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 max-h-[70vh] overflow-y-auto">
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Título */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -226,7 +223,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
             </div>
 
-            {/* Título Original */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -247,7 +243,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               />
             </div>
 
-            {/* Status */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -272,7 +267,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               </select>
             </div>
 
-            {/* Data de Lançamento */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -295,7 +289,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               {errors.releaseDate && <p className="text-red-500 text-xs mt-1">{errors.releaseDate}</p>}
             </div>
 
-            {/* Duração */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -320,7 +313,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               {errors.runtime && <p className="text-red-500 text-xs mt-1">{errors.runtime}</p>}
             </div>
 
-            {/* Avaliação */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -347,7 +339,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               {errors.voteAverage && <p className="text-red-500 text-xs mt-1">{errors.voteAverage}</p>}
             </div>
 
-            {/* Orçamento */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -372,7 +363,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               {errors.budget && <p className="text-red-500 text-xs mt-1">{errors.budget}</p>}
             </div>
 
-            {/* Receita */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -397,7 +387,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               {errors.revenue && <p className="text-red-500 text-xs mt-1">{errors.revenue}</p>}
             </div>
 
-            {/* Idioma Original */}
             <div>
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -419,7 +408,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               />
             </div>
 
-            {/* Sinopse */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -440,7 +428,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               />
             </div>
 
-            {/* Gêneros */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -467,7 +454,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               </div>
             </div>
 
-            {/* URL do Poster */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -488,7 +474,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
               />
             </div>
 
-            {/* URL do Backdrop */}
             <div className="md:col-span-2">
               <label className={`block text-sm font-semibold mb-2 ${
                 isDarkMode ? "text-white" : "text-gray-800"
@@ -510,7 +495,6 @@ export default function EditMovieModal({ isOpen, onClose, onSave, movie, isDarkM
             </div>
           </div>
 
-          {/* Buttons */}
           <div className={`flex items-center justify-end gap-3 mt-6 pt-6 border-t ${
             isDarkMode ? "border-gray-700" : "border-gray-200"
           }`}>

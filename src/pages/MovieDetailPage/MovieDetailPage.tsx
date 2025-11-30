@@ -156,22 +156,18 @@ export default function MovieDetailPage() {
 
   return (
     <div className="min-h-screen w-full relative">
-      {/* Background SVG com gradiente preto */}
       <div className="absolute inset-0 z-0">
         <img
           src="../../public/assets/background.svg"
           alt="Cinema Background"
           className="w-full h-full object-cover fixed"
         />
-        {/* Gradiente preto sobre a imagem - da transparência ao preto sólido */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black fixed"></div>
       </div>
 
-      {/* Conteúdo */}
       <div className="relative z-10">
         <Header isDarkMode={isDarkMode} onToggleDarkMode={handleToggleDarkMode} />
 
-        {/* Backdrop com overlay */}
         <div className="relative h-96 md:h-[500px] overflow-hidden">
         {movie.backdrop_path ? (
           <>
@@ -186,7 +182,6 @@ export default function MovieDetailPage() {
           <div className="w-full h-full bg-gradient-to-br from-purple-900 to-black"></div>
         )}
 
-        {/* Botão Voltar */}
         <button
           onClick={() => navigate("/home")}
           className="absolute top-6 left-6 flex items-center gap-2 bg-black/60 hover:bg-black/80 text-white px-4 py-2 rounded-lg transition backdrop-blur-sm"
@@ -195,7 +190,6 @@ export default function MovieDetailPage() {
           <span>Voltar</span>
         </button>
 
-        {/* Botões de Editar e Deletar (apenas para filmes customizados) */}
         {isCustomMovie && (
           <div className="absolute top-6 right-6 flex items-center gap-3">
             <button
@@ -215,10 +209,8 @@ export default function MovieDetailPage() {
           </div>
         )}
 
-        {/* Informações principais */}
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-6">
-            {/* Poster */}
             {movie.poster_path && (
               <img
                 src={posterUrl}
@@ -227,7 +219,6 @@ export default function MovieDetailPage() {
               />
             )}
 
-            {/* Detalhes */}
             <div className="flex-1">
               <h1 className="text-3xl md:text-5xl font-bold text-white mb-2">
                 {movie.title}
@@ -237,7 +228,6 @@ export default function MovieDetailPage() {
               )}
 
               <div className="flex flex-wrap items-center gap-4 mb-4">
-                {/* Rating */}
                 {movie.vote_average > 0 && (
                   <div className="flex items-center gap-2 bg-yellow-500/20 px-3 py-1 rounded-full">
                     <FaStar className="text-yellow-400" />
@@ -247,7 +237,6 @@ export default function MovieDetailPage() {
                   </div>
                 )}
 
-                {/* Data de lançamento */}
                 {movie.release_date && (
                   <div className="flex items-center gap-2 text-gray-300">
                     <FaCalendar />
@@ -255,7 +244,6 @@ export default function MovieDetailPage() {
                   </div>
                 )}
 
-                {/* Duração */}
                 {movie.runtime && (
                   <div className="flex items-center gap-2 text-gray-300">
                     <FaClock />
@@ -264,7 +252,6 @@ export default function MovieDetailPage() {
                 )}
               </div>
 
-              {/* Gêneros */}
               {movie.genres && movie.genres.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4">
                   {movie.genres.map((genre) => (
@@ -282,11 +269,9 @@ export default function MovieDetailPage() {
         </div>
       </div>
 
-      {/* Conteúdo */}
       <div className={`max-w-7xl mx-auto px-6 md:px-12 py-8 ${
         isDarkMode ? "text-white" : "text-gray-800"
       }`}>
-        {/* Sinopse */}
         <div className="mb-8">
           <h2 className="text-2xl font-bold mb-4">Sinopse</h2>
           <p className={`text-lg leading-relaxed ${
@@ -296,9 +281,7 @@ export default function MovieDetailPage() {
           </p>
         </div>
 
-        {/* Informações adicionais */}
         <div className="grid md:grid-cols-2 gap-8">
-          {/* Status */}
           {movie.status && (
             <div>
               <h3 className="text-lg font-semibold mb-2">Status</h3>
@@ -308,7 +291,6 @@ export default function MovieDetailPage() {
             </div>
           )}
 
-          {/* Idioma original */}
           {movie.original_language && (
             <div>
               <h3 className="text-lg font-semibold mb-2">Idioma Original</h3>
@@ -318,7 +300,6 @@ export default function MovieDetailPage() {
             </div>
           )}
 
-          {/* Orçamento */}
           {movie.budget && movie.budget > 0 && (
             <div>
               <h3 className="text-lg font-semibold mb-2">Orçamento</h3>
@@ -328,7 +309,6 @@ export default function MovieDetailPage() {
             </div>
           )}
 
-          {/* Receita */}
           {movie.revenue && movie.revenue > 0 && (
             <div>
               <h3 className="text-lg font-semibold mb-2">Receita</h3>
@@ -339,7 +319,6 @@ export default function MovieDetailPage() {
           )}
         </div>
 
-        {/* Produtoras */}
         {movie.production_companies && movie.production_companies.length > 0 && (
           <div className="mt-8">
             <h3 className="text-lg font-semibold mb-4">Produtoras</h3>
@@ -366,7 +345,6 @@ export default function MovieDetailPage() {
         )}
       </div>
       
-      {/* Modais */}
       <EditMovieModal
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}

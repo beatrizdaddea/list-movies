@@ -77,7 +77,6 @@ export default function FilterModal({ isOpen, onClose, onApplyFilters, isDarkMod
           isDarkMode ? "bg-gray-800" : "bg-white"
         }`}
       >
-        {/* Header */}
         <div className={`flex items-center justify-between p-6 border-b ${
           isDarkMode ? "border-gray-700" : "border-gray-200"
         }`}>
@@ -94,9 +93,7 @@ export default function FilterModal({ isOpen, onClose, onApplyFilters, isDarkMod
           </button>
         </div>
 
-        {/* Content */}
         <div className="p-6 max-h-[70vh] overflow-y-auto">
-          {/* Duração */}
           <div className="mb-6">
             <label className={`block text-sm font-semibold mb-3 ${
               isDarkMode ? "text-white" : "text-gray-800"
@@ -147,7 +144,6 @@ export default function FilterModal({ isOpen, onClose, onApplyFilters, isDarkMod
             </div>
           </div>
 
-          {/* Data de Lançamento */}
           <div className="mb-6">
             <label className={`block text-sm font-semibold mb-3 ${
               isDarkMode ? "text-white" : "text-gray-800"
@@ -194,7 +190,6 @@ export default function FilterModal({ isOpen, onClose, onApplyFilters, isDarkMod
             </div>
           </div>
 
-          {/* Avaliação Mínima */}
           <div className="mb-6">
             <label className={`block text-sm font-semibold mb-3 ${
               isDarkMode ? "text-white" : "text-gray-800"
@@ -218,7 +213,6 @@ export default function FilterModal({ isOpen, onClose, onApplyFilters, isDarkMod
             />
           </div>
 
-          {/* Gênero */}
           <div className="mb-6">
             <label className={`block text-sm font-semibold mb-3 ${
               isDarkMode ? "text-white" : "text-gray-800"
@@ -244,7 +238,6 @@ export default function FilterModal({ isOpen, onClose, onApplyFilters, isDarkMod
           </div>
         </div>
 
-        {/* Footer */}
         <div className={`flex items-center justify-end gap-3 p-6 border-t ${
           isDarkMode ? "border-gray-700" : "border-gray-200"
         }`}>

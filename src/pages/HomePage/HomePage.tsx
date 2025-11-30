@@ -13,7 +13,6 @@ export default function HomePage() {
     return savedTheme ? JSON.parse(savedTheme) : false;
   });
 
-  // Verificar lembretes de filmes
   useEffect(() => {
     const checkMovieReminders = () => {
       const reminders = JSON.parse(localStorage.getItem("movieReminders") || "[]");
@@ -22,7 +21,6 @@ export default function HomePage() {
 
       const todayStr = today.toISOString().split("T")[0];
 
-      // Verificar se há lembretes para hoje
       const todayReminders = reminders.filter((r) => r.releaseDate === todayStr);
 
       todayReminders.forEach((reminder) => {
@@ -32,7 +30,6 @@ export default function HomePage() {
         );
       });
 
-      // Remover lembretes processados
       if (todayReminders.length > 0) {
         const updatedReminders = reminders.filter(
           (r) => r.releaseDate !== todayStr
@@ -59,18 +56,15 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen w-full relative flex flex-col transition-colors duration-300">
-      {/* Background SVG com gradiente preto */}
       <div className="absolute inset-0 z-0">
         <img
           src="/assets/background.svg"
           alt="Cinema Background"
           className="w-full h-full object-cover"
         />
-        {/* Gradiente preto sobre a imagem - da transparência ao preto sólido */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black"></div>
       </div>
 
-      {/* Conteúdo */}
       <div className="relative z-10 flex flex-col min-h-screen">
         <Header
           isDarkMode={isDarkMode}
