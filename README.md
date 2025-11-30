@@ -10,7 +10,6 @@ Aplicação single-page para gerenciamento e exploração de filmes, oferecendo:
 - **Busca Inteligente**: Sistema de busca em tempo real por título
 - **Gestão Personalizada**: Adicione, edite e remova filmes customizados
 - **Filtros Avançados**: Filtragem por duração, data, avaliação e gênero
-- **Lembretes**: Notificações para lançamentos futuros de interesse
 - **Autenticação**: Sistema de login e registro de usuários
 - **Temas**: Alternância entre modo claro e escuro
 - **Detalhes Completos**: Visualização detalhada de informações de cada filme
@@ -65,7 +64,7 @@ Aplicação single-page para gerenciamento e exploração de filmes, oferecendo:
 ## 📦 Pré-requisitos
 
 - Node.js (versão 18 ou superior)
-- npm ou yarn
+- npm
 - Chave de API do TMDB
 
 ## 🔧 Instalação e Configuração
@@ -219,13 +218,11 @@ movie-store/
 Para ambientes de produção empresarial, recomenda-se:
 
 - **Backend Integration**: API REST ou GraphQL com autenticação JWT
-- **Banco de Dados**: PostgreSQL/MongoDB para persistência escalável
+- **Banco de Dados**: PostgreSQL para persistência escalável
 - **Cache Strategy**: Redis para otimização de consultas frequentes
 - **State Management**: Context API ou Redux para estado global complexo
 - **Testing**: Jest + React Testing Library para cobertura de testes
 - **CI/CD**: Pipeline automatizado com GitHub Actions
-- **Monitoramento**: Sentry para error tracking e analytics
-
 ---
 
 ## 👩‍💻 Autora
@@ -233,7 +230,7 @@ Para ambientes de produção empresarial, recomenda-se:
 **Beatriz Chieffi**  
 Desenvolvedora de Software
 
-📧 **Email:** beatrizchit@gmail.com  
+📧 **Email:** beatrizchith@gmail.com  
 🔗 **LinkedIn:** [Beatriz Chieffi](https://linkedin.com/in/beatriz-chieffi)  
 🔗 **GitHub:** [Beatriz Daddea](https://github.com/beatrizdaddea)
 
